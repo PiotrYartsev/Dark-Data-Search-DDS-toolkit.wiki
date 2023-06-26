@@ -1,0 +1,50 @@
+
+***
+# 1. Extract from Rucio
+This is done by running the Extract_from_rucio.py script. It works in the following way.
+
+## Extract the list of datasets at Rucio
+Not yet done, used the old list for now.
+
+## Create a local Rucio database copy
+A database is created using the SQLite framework. This database contains a table, called a dataset, that stores the number of files in each dataset. 
+
+`# If table does not already exist, create it
+    if not con.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='dataset';").fetchall():
+
+        con.execute("""
+
+            CREATE TABLE dataset (
+
+                name TEXT NOT NULL,
+
+                scope TEXT NOT NULL,
+
+                length INTEGER NOT NULL
+
+            );""")
+`
+
+It also creates a table for each dataset using the **create_table** function:
+
+``# Function to create a table in the database
+
+def create_table(dataset_table_name):
+
+con.execute("CREATE TABLE {} (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+
+name TEXT NOT NULL, 
+
+scope TEXT NOT NULL, 
+
+rse TEXT NOT NULL, 
+
+adler32 TEXT NOT NULL, 
+
+timestamp INTEGER NOT NULL, 
+
+filenumber INTEGER NOT NULL, 
+
+location TEXT NOT NULL, 
+
+has_replicas INTEGER NOT NULL);".format(dataset_table_name))`
